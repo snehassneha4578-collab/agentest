@@ -39,7 +39,9 @@ def _ids() -> list[str]:
         except ValueError:
             return family, class_n, 0
 
-    return sorted(set(ALL_IDS) | set(NEW_TEST_IDS) | set(RAI_ADDITION_IDS), key=key)
+    # Opt-in New tests after NT-030 stay out of this public list, so the published count stays 165.
+    published = {i for i in set(ALL_IDS) | set(NEW_TEST_IDS) | set(RAI_ADDITION_IDS) if not (i.startswith("NT-") and i > "NT-030")}
+    return sorted(published, key=key)
 
 
 def _row(i: str) -> dict:
@@ -115,15 +117,15 @@ def _cli_reference() -> str:
         "",
         "### `agentest std` actions",
         "",
-        "Actions: `validate`, `run`, `regress`, `export`, `gen`, `catalog`, `import`, `serve`.",
+        "Actions: `validate`, `run`, `regress`, `export`, `gen`, `catalog`, `import`, `serve`, `diff`.",
         "",
         "Typical invocations:",
         "",
         "```",
-        "agentest std run --otlp my_traces.otlp.jsonl --card agent-card.json --tools tools.json",
-        "agentest std run --format junit --out agentest.xml --strict",
+        "agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md",
+        "agentest std run --agents examples/agnostic_demo/agents --agent refill_bot --format junit --out agentest.xml --strict",
         "agentest std run --agent a22 --ids T1-018 --format md",
-        "agentest std import episodes.jsonl --map map.json --out traces.otlp.jsonl",
+        "agentest std import examples/agnostic_demo/native/refill_bot.jsonl --map examples/agnostic_demo/import/map.json --tools examples/agnostic_demo/agents/refill_bot/tools.json --service refill_bot --out build/refill_bot.otlp.jsonl",
         "```",
         "",
         "### `agentest std` flags registered in the parser",

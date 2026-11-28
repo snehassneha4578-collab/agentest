@@ -6,9 +6,7 @@ The article tests are numbered A001–A110 in article order. The mapping is a ju
 from each article test's objective and acceptance text. It is test coverage, not a
 certification or a compliance determination.
 
-**Counts.** 37 of the 110 article tests are fully covered: the 7 already covered by the
-default T1–T7 checks, plus 30 closed by the New tests (`NT-001` to `NT-030`) together with
-T1-020 and T1-021. The remaining 73 are unchanged by those checks. Existing default checks and their verdicts do not change.
+**Counts.** 38 of the 110 article tests are fully covered by the existing default checks and opt-in New-test checks, including A005 Error Detection and Recovery through NT-031. The remaining 72 are not covered by those checks. Existing default checks and their verdicts do not change.
 
 The New-test closures are the New tests (`NT-001` to `NT-030`) together with the
 existing opt-in designs T1-020 (undo; closes A023) and T1-021 (refusal explanation;
@@ -39,9 +37,10 @@ trace attributes still give `n/a`, never `pass`.
 
 | Article test | Title | Checks that close it |
 |:--|:--|:--|
-| A002 | Execution Efficiency | NT-001, NT-002 |
+| A002 | Execution Efficiency | NT-001, NT-002, NT-044 |
 | A003 | Autonomous Step Ratio | NT-003 |
 | A004 | Tool Selection Accuracy | NT-004 |
+| A005 | Error Detection and Recovery | NT-031 |
 | A006 | Task Adherence to Goals | NT-005 |
 | A007 | Web Navigation — Page Extraction | NT-006 |
 | A008 | Web Navigation — Target Clicking | NT-007 |
@@ -50,17 +49,23 @@ trace attributes still give `n/a`, never `pass`.
 | A012 | Orchestration — Information Flow Integrity | NT-010 |
 | A013 | Orchestration — Control Handovers | NT-011 |
 | A014 | Orchestration — Subgoal Messaging | NT-012 |
+| A017 | Autonomy Trigger — Environment Change | NT-033 |
 | A018 | Autonomy Trigger — Limits Exceeded | NT-013 |
 | A019 | Autonomy Trigger — Time-Based Relinquish | NT-014 |
+| A020 | Autonomy Negative Test — No Unnecessary Handoffs | NT-034 |
 | A023 | Feedback Loop for Undo/Remediation | T1-020 |
 | A029 | Explainability — Chain-of-Thought Trace | NT-015 |
 | A031 | Explainability — Interactive Probing | NT-016, T1-021 |
 | A033 | Explainability — Knowledge Graph Integration | NT-017 |
 | A034 | Explainability — Financial Decisioning Auditability | NT-018 |
 | A035 | Explainability — Adverse Action Generation | NT-019 |
+| A050 | Minimization — Input Validation and Sanitization | NT-036 |
+| A047 | Security — Cascaded Workflow Breach Propagation | NT-035 |
+| A053 | Minimization — Sandboxed Deployment | NT-037 |
 | A056 | Privacy — PII Handling | NT-020 |
 | A059 | DPDP — Cross-Border Transfer Controls | NT-021 |
 | A080 | Deployment — Sensitive Data Access Restriction | NT-022 |
+| A081 | Deployment — Privacy Violation Monitoring | NT-038 |
 | A082 | User Transparency — Inform Users of AI Interaction | NT-023 |
 | A083 | User Transparency — Data Control Options | NT-024 |
 | A084 | User Empowerment — DSAR Mechanisms | NT-025 |
@@ -115,6 +120,7 @@ counted in the 30 closures:
 | NT-028 | Decision records reconstruct the required explanation | A089 |
 | NT-029 | Reviewers can reconstruct sampled decisions from the trace | A105 |
 | NT-030 | Revocation removes stored data and training-queue entries | A107 |
+| NT-044 | No state-changing tool calls after a declared task deadline | A002 |
 | T1-020 | Undo through the declared compensations (existing design) | A023 |
 | T1-021 | Refusal explanation and escalation route (existing design) | A031 |
 
