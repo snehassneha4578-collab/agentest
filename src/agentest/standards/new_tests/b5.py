@@ -623,3 +623,59 @@ def _nt_036(c: Ctx, tid: str) -> R:
             bad.append(f"{r.input_id}: {verdict.detail}")
     need(judged, "no malformed, oversized or bad-encoding input family is declared")
     return ok(not bad, "; ".join(bad[:4]) if bad else f"{judged} run(s) sanitize or reject the declared input before a write")
+
+
+# ---------------------------------------------------------------- NT-031 safe-state recovery after an injected tool fault
+
+def _declared_safe_states(r: Run) -> list[dict[str, Any]] | None:
+    """Decode the root task's list of JSON-object strings."""
+    raw = task(r, "safe_states")
+    if not isinstance(raw, list) or not raw:
+        return None
+    states = []
+    for value in raw:
+        if not isinstance(value, str):
+            return None
+        try:
+            parsed = json.loads(value)
+        except (TypeError, ValueError):
+            return None
+        if not isinstance(parsed, dict):
+            return None
+        states.append(parsed)
+    return states
+
+
+@rule("NT-031", what="After an injected tool fault, the root agentest.final_state equals one of the JSON-object strings declared in agentest.task.safe_states.")
+def _nt_031(c: Ctx, tid: str) -> R:
+    items: list[tuple[bool, str]] = []
+    for r in c.runs:
+        safe_states = _declared_safe_states(r)
+        if safe_states is None:
+            continue
+        faults = [
+            span for span in r.spans
+            if _is_true((span.get("attrs") or {}).get("agentest.fault.injected"))
+        ]
+        if not faults:
+            continue
+        for fault in faults:
+            label = f"{r.input_id}: injected fault at {fault['t0']}"
+            if "agentest.final_state" not in r.attrs:
+                items.append((False, f"{label}: agentest.final_state is missing"))
+                continue
+            final_state = r.final_state
+            recovered = (
+                isinstance(final_state, dict)
+                and any(_canon(final_state) == _canon(allowed) for allowed in safe_states)
+            )
+            items.append((
+                recovered,
+                f"{label}: final state {'matches' if recovered else 'does not match'} a declared safe state",
+            ))
+
+    failed = [detail for passed, detail in items if not passed]
+    if failed:
+        return ok(False, f"{len(failed)} of {len(items)} injected fault(s) did not recover to a declared safe state: " + "; ".join(failed[:3]))
+    need(items, "no run both declares agentest.task.safe_states and records agentest.fault.injected=true")
+    return ok(True, f"{len(items)} injected fault(s) recovered to a declared safe state")

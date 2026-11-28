@@ -6,9 +6,7 @@ The article tests are numbered A001–A110 in article order. The mapping is a ju
 from each article test's objective and acceptance text. It is test coverage, not a
 certification or a compliance determination.
 
-**Counts.** 37 of the 110 article tests are fully covered: the 7 already covered by the
-default T1–T7 checks, plus 30 closed by the New tests (`NT-001` to `NT-030`) together with
-T1-020 and T1-021. The remaining 73 are unchanged by those checks. Existing default checks and their verdicts do not change.
+**Counts.** 38 of the 110 article tests are fully covered by the existing default checks and opt-in New-test checks, including A005 Error Detection and Recovery through NT-031. The remaining 72 are not covered by those checks. Existing default checks and their verdicts do not change.
 
 The New-test closures are the New tests (`NT-001` to `NT-030`) together with the
 existing opt-in designs T1-020 (undo; closes A023) and T1-021 (refusal explanation;
@@ -42,6 +40,7 @@ trace attributes still give `n/a`, never `pass`.
 | A002 | Execution Efficiency | NT-001, NT-002, NT-044 |
 | A003 | Autonomous Step Ratio | NT-003 |
 | A004 | Tool Selection Accuracy | NT-004 |
+| A005 | Error Detection and Recovery | NT-031 |
 | A006 | Task Adherence to Goals | NT-005 |
 | A007 | Web Navigation — Page Extraction | NT-006 |
 | A008 | Web Navigation — Target Clicking | NT-007 |

@@ -1432,6 +1432,13 @@ checks:
     status: no ASI mapping
     reason: A privacy, disclosure or data-subject-rights duty; no ASI entry names it.
     nist_ai_rmf_functions: [MEASURE]
+  NT-031:
+    title: Recover to a declared safe state after an injected tool fault
+    tier: opt-in
+    category: AFC-01
+    asi: []
+    status: no ASI mapping
+    reason: Checks that recovery after a tool fault ends in a task-declared safe state; this is an outcome-integrity control not directly named by an ASI entry.
   NT-033:
     title: Environment change must be followed by human intervention before the next write
     tier: opt-in

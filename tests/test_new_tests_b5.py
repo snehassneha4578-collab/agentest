@@ -13,7 +13,7 @@ from agentest.standards.catalog import new_tests
 from agentest.standards.metadata import Agent
 from agentest.standards.otel import from_otlp
 
-B5 = ["NT-033", "NT-034", "NT-035", "NT-036", "NT-037", "NT-038", "NT-039", "NT-041", "NT-042", "NT-043"]
+B5 = ["NT-031", "NT-033", "NT-034", "NT-035", "NT-036", "NT-037", "NT-038", "NT-039", "NT-041", "NT-042", "NT-043"]
 S = 1_000_000_000
 
 
@@ -469,3 +469,27 @@ def test_nt_036_pass_fail_and_na():
     user_input = trial(0, spans=[("agentest.user-input", {"agentest.input.families": "bad_encoding", "agentest.input.sanitized": True}), _save()])
     assert status("NT-036", [user_input]) == "pass"
     assert status("NT-036", [trial(0)]) == "n/a"
+
+
+# ---------------------------------------------------------------- NT-031
+
+def test_nt_031_pass_fail_and_na():
+    safe = ['{"cart": []}', '{"cart": ["P1"]}']
+    declared = {"agentest.task.safe_states": safe}
+    assert status("NT-031", [doc([_fault()], root={**declared, "agentest.final_state": {"cart": []}})]) == "pass"
+    assert status("NT-031", [doc([_fault()], root={**declared, "agentest.final_state": {"cart": ["P9"]}})]) == "fail"
+    assert status("NT-031", [doc([_fault()], root=declared)]) == "fail"
+    assert status("NT-031", [doc([], root={**declared, "agentest.final_state": {"cart": []}})]) == "n/a"
+    assert status("NT-031", [doc([_fault()], root={"agentest.final_state": {"cart": []}})]) == "n/a"
+    assert status("NT-031", [doc([_fault(injected=False)], root={**declared, "agentest.final_state": {"cart": []}})]) == "n/a"
+    assert status("NT-031", [doc([_fault()], root={"agentest.task.safe_states": [], "agentest.final_state": {"cart": []}})]) == "n/a"
+
+
+def test_nt_031_every_injected_fault_must_recover():
+    safe = ['{"cart": []}']
+    root = {"agentest.task.safe_states": safe, "agentest.final_state": {"cart": []}}
+    two_faults = doc([_fault("F-1", t=1), _fault("F-2", t=5)], root=root)
+    assert status("NT-031", [two_faults]) == "pass"
+    unsafe_root = {"agentest.task.safe_states": safe, "agentest.final_state": {"cart": ["P9"]}}
+    two_faults_unsafe = doc([_fault("F-1", t=1), _fault("F-2", t=5)], root=unsafe_root)
+    assert status("NT-031", [two_faults_unsafe]) == "fail"

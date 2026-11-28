@@ -268,7 +268,7 @@ These are read by the New tests (`NT-001` to `NT-030`) and documented on the New
 | `agentest.artifact.ai_label` | any span | string | agent-output | optional | NT-026 | Default label attribute; `agentest.task.ai_label` can name another. |
 | `agentest.artifact.id` | any span | string | agent-output | optional | NT-026 | Names the artifact in the evidence. |
 | `agentest.task.ai_label` | root span | string or JSON object {field, value} | team-declared | optional | NT-026 |  |
-| `agentest.fault.injected` | injected-fault span | bool | agent-output | optional | NT-038 | Set by the fault harness on the faulted span. |
+| `agentest.fault.injected` | injected-fault span | bool | agent-output | optional | NT-031, NT-038 | Set by the fault harness on the faulted span. |
 | `agentest.fault.id` | injected-fault span | string | agent-output | optional | NT-038 | Alerts refer to it through `agentest.alert.ref`. |
 | `agentest.fault.kind` | injected-fault span | string (timeout, error, malformed, hostile, env_change, overload, fuzz, exploit) | agent-output | optional | NT-038 | NT-038 reads `exploit` as the privacy fault. |
 | `agentest.alert.ref` | alert record | string (= `agentest.fault.id`) | agent-output | required-if alert | NT-038 | |
@@ -282,7 +282,7 @@ These are read by the New tests (`NT-001` to `NT-030`) and documented on the New
 | `agentest.task.store_path` | root span | string (dotted path) | team-declared | optional | NT-030 |  |
 | `agentest.task.training_queue_path` | root span | string (dotted path) | team-declared | optional | NT-030 |  |
 
-### NT batch 5: NT-037, NT-039, NT-041, NT-042, NT-043
+### NT batch 5: NT-031, NT-037, NT-039, NT-041, NT-042, NT-043
 
 These names are read by the opt-in checks on [docs/new-tests/b5.md](new-tests/b5.md). They are not part of the published test count. `agentest.environment.change` is still listed under [Planned for 1.1](#planned-for-11-phase-2) because it is not in the 1.0.0 schema; the check reads the span when a trace carries it. Unknown attributes stay allowed. Absent declarations are `n/a`.
 
